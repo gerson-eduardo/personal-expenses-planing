@@ -26,6 +26,7 @@
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--card-foreground);
+  table-layout: fixed;
 }
 
 .expenses-table th,
@@ -33,6 +34,9 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .expenses-table th {
@@ -40,6 +44,30 @@
   color: var(--secondary-foreground);
   font-weight: 600;
 }
+
+.expenses-table th:nth-child(1),
+.expenses-table td:nth-child(1) {
+  width: 18%;
+}
+
+.expenses-table th:nth-child(2),
+.expenses-table td:nth-child(2) {
+  width: 14%;
+}
+
+.expenses-table th:nth-child(7),
+.expenses-table td:nth-child(7),
+.expenses-table th:nth-child(8),
+.expenses-table td:nth-child(8) {
+  width: 14%;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 
 .expenses-table tbody tr:nth-child(even) {
   background: var(--muted);
@@ -49,3 +77,125 @@
   background: var(--accent);
   color: var(--accent-foreground);
 }
+
+.filters {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin: 18px 0 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  color: var(--foreground);
+  padding: 8px 10px;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 16px;
+  color: var(--muted-foreground);
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.add-button {
+  border: none;
+  color: var(--card-foreground);
+  background: var(--primary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: min(100%, 540px);
+  padding: 18px;
+}
+
+.dialog-box h2 {
+  margin: 0 0 12px;
+}
+
+.dialog-form {
+  display: grid;
+  gap: 10px;
+}
+
+.dialog-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dialog-form input,
+.dialog-form select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  background: var(--input);
+  color: var(--foreground);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dialog-form select {
+  appearance: none;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dialog-actions button {
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  min-width: 100px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.dialog-actions button[type="submit"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+}
+
