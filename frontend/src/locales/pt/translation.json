@@ -52,5 +52,12 @@
   },
   "salary": "Salário",
   "bonus": "Bônus",
-  "total": "Total"
+  "total": "Total",
+  "dashboard": "Painel",
+  "expensesByCategory": "Despesas por categoria",
+  "revenueByMonth": "Receita por mês",
+  "revenueVsExpenses": "Receita x Despesas",
+  "monthlyExpensesByCategory": "Despesa mensal por categoria",
+  "creditCardBill": "Fatura do cartão de crédito",
+  "expenseList": "Lista de despesas"
 }

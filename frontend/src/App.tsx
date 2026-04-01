@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Expenses from './features/expenses/pages/Expenses'
 import Revenue from './features/revenue/pages/Revenue'
+import Dashboard from './features/dashboard/pages/Dashboard'
 
 export default function App() {
   const { i18n } = useTranslation()
@@ -19,6 +20,9 @@ export default function App() {
         <header className="main-header">
           <nav className="main-nav">
             <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
+              Dashboard
+            </NavLink>
+            <NavLink to="/expenses" className={({ isActive }) => (isActive ? 'active' : '')}>
               Despesas
             </NavLink>
             <NavLink to="/revenue" className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -41,7 +45,8 @@ export default function App() {
 
         <main>
           <Routes>
-            <Route path="/" element={<Expenses />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/expenses" element={<Expenses />} />
             <Route path="/revenue" element={<Revenue />} />
           </Routes>
         </main>

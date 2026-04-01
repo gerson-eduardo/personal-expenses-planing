@@ -52,5 +52,12 @@
   },
   "salary": "Salary",
   "bonus": "Bonus",
-  "total": "Total"
+  "total": "Total",
+  "dashboard": "Dashboard",
+  "expensesByCategory": "Expenses by category",
+  "revenueByMonth": "Revenue by month",
+  "revenueVsExpenses": "Revenue x Expenses",
+  "monthlyExpensesByCategory": "Monthly expense by category",
+  "creditCardBill": "Credit card bill",
+  "expenseList": "Expense list"
 }
