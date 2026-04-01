@@ -128,3 +128,46 @@
     @apply font-sans;
     }
 }
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.main-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.main-nav a,
+.main-nav .active {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.main-nav .active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.locale-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.locale-switcher select {
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  color: var(--foreground);
+  padding: 6px 8px;
+}
