@@ -1,10 +1,12 @@
 from fastapi import FastAPI
 
+from src.routes.expenses import router as expenses_router
 from src.routes.revenue import router as revenue_router
 
 app = FastAPI(title='Personal Expenses BFF', version='1.0.0')
 
 app.include_router(revenue_router)
+app.include_router(expenses_router)
 
 @app.get('/health')
 def health_check():
